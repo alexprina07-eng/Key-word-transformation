@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyword Transformation B2 - Dark & Fun</title>
+<meta name="description" content="Esercizi interattivi di keyword transformation livello B2 con frasi divertenti e situazioni assurde.">
+<meta name="keywords" content="keyword transformation, B2, inglese, esercizi, dark humor, interattivo">
+<meta name="robots" content="index, follow">
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+    h1 { color: #2c3e50; margin-bottom: 30px; }
+    .exercise { margin-bottom: 20px; }
+    .exercise input { width: 60%; padding: 5px; }
+    button { padding: 5px 10px; margin-left: 5px; background: #3498db; color: white; border: none; cursor: pointer; border-radius: 3px; }
+    button:hover { background: #2980b9; }
+    #overlay {
+        position: fixed; top:0; left:0; width:100%; height:100%;
+        display: flex; align-items:center; justify-content:center;
+        font-size: 3em; color: white; z-index: 1000; display: none;
+        text-align: center; padding: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Keyword Transformation B2 - Dark & Fun</h1>
+
+<div id="exercises"></div>
+<div id="overlay"></div>
+
+<script>
+const exercisesData = [
+    { q: "Grilli cannot see or hear anything because he is blind and deaf. (aware)", a: "Grilli is not aware of anything because he is blind and deaf" },
+    { q: "Grilli stayed in the bathroom too long and missed school. (enough)", a: "Grilli was not fast enough to go to school" },
+    { q: "Eren said Fenerbace would win the football match but they lost and he lost a bet with friends. (thought)", a: "Eren thought Fenerbace would win the football match" },
+    { q: "Canova sculpted the horse of Marcus Aurelius because the Swedish Vikings lost against him. (complete)", a: "Canova managed to complete the sculpture of the horse of Marcus Aurelius" },
+    { q: "Vigano wrote in pencil during the exam to hide his reasoning in the test. (allowed)", a: "Vigano was allowed to write in pencil to hide his reasoning in the test" },
+    { q: "Yesterday was Mirri's birthday, and it is still today. (celebrated)", a: "Mirri celebrated his birthday yesterday and today" },
+    { q: "Fuma refused to read about art because he doesn't like Canova's sculpture. (interested)", a: "Fuma was not interested in reading about art because he doesn't like Canova's sculpture" },
+    { q: "Valli got pricked by a pencil because he messed with the wrong man. (hurt)", a: "Valli was hurt by a pencil because he messed with the wrong man" },
+    { q: "Sheata has not come since September because she was in hospital after a bad accident. (injured)", a: "Sheata was injured and has not come since September" },
+    { q: "Zocco erased mistakes from the test with whiteout to get a 6. (correct)", a: "Zocco corrected the mistakes in the test using whiteout to get a 6" }
+];
+
+const exercisesDiv = document.getElementById('exercises');
+
+exercisesData.forEach((ex, index) => {
+    const div = document.createElement('div');
+    div.className = 'exercise';
+    div.innerHTML = `
+        <p>${index+1}. ${ex.q}</p>
+        <input type="text" id="answer${index}" placeholder="Your answer here">
+        <button onclick="checkAnswer(${index})">Check Answer</button>
+    `;
+    exercisesDiv.appendChild(div);
+});
+
+function checkAnswer(index) {
+    const input = document.getElementById(`answer${index}`);
+    const userAnswer = input.value.trim().toLowerCase();
+    const correct = exercisesData[index].a.toLowerCase();
+    const overlay = document.getElementById('overlay');
+
+    if(userAnswer === correct) {
+        overlay.style.backgroundColor = 'green';
+        overlay.textContent = 'Grilli è piromane!';
+    } else {
+        overlay.style.backgroundColor = 'red';
+        overlay.textContent = 'Grilli è sodomita!';
+    }
+
+    overlay.style.display = 'flex';
+    setTimeout(() => { overlay.style.display = 'none'; }, 3000);
+}
+</script>
+
+</body>
+</html>
